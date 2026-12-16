@@ -17,8 +17,8 @@
 - [x] Chloe 审阅需求文档，补充页面和交互细节
 - [ ] 确认需求文档第 12 节「待确认问题」
 - [ ] 填完协作约定里的空
-- [ ] Chloe：竞品分析（Setlog）
-- [ ] Chloe：Figma wireframe 和 prototype
+- [x] Chloe：竞品分析（Setlog）
+- [x] Chloe：Figma wireframe 和 low-fi prototype 
 - [ ] 双方确认后，需求文档升级为 v1.0
 
 ## 同期可以做的（后端）
