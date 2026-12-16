@@ -16,3 +16,4 @@
 | [进度](docs/roadmap.md) | 整体流程和当前进度 |
 | [需求文档](docs/requirements.md) | 做什么、不做什么、验收标准 |
 | [协作约定](docs/collaboration.md) | 分工、流程、沟通、代码规范 |
+| [设计更新](docs/design.md) | Figma prototype |
