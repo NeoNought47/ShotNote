@@ -9,3 +9,8 @@
 # 环境变量和密钥，永远不要提交
 .env
 .env.*
+
+# Xcode
+xcuserdata/
+DerivedData/
+*.xcuserstate
