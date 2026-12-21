@@ -47,4 +47,13 @@ class Plan {
             return a.sortIndex < b.sortIndex
         }
     }
+
+    /// 有几个段落能导出（也就是 clipForExport() 不是 nil 的段落数）。
+    /// 导出页会显示"5 个段落中有 3 个已拍摄"。
+    ///
+    /// TODO: 练习，你来写。现在先返回 0，保证能编译。
+    /// 提示：for 循环遍历 self.shots，每个 shot 调用 clipForExport()，不是 nil 就计数 +1
+    func exportableShotCount() -> Int {
+        return 0
+    }
 }

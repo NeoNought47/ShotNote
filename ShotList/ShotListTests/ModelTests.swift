@@ -133,4 +133,11 @@ final class ModelTests: XCTestCase {
         XCTAssertEqual(try context.fetchCount(FetchDescriptor<Shot>()), 0)
         XCTAssertEqual(try context.fetchCount(FetchDescriptor<Clip>()), 0)
     }
+
+    // MARK: - Plan.exportableShotCount()
+
+    // TODO: 练习，你来写 testExportableShotCountSkipsShotsWithoutClips
+    // ① 建一个计划，加 3 个段落；只给其中 2 个段落各加一条片段（参考上面 clipForExport 的测试）
+    // ② 调用 plan.exportableShotCount()
+    // ③ 检查结果是 2
 }
