@@ -57,7 +57,7 @@ class Clip {
     /// 裁剪后实际会用到的时长（秒）。
     /// 比如原视频 10 秒，trimStart = 2，trimEnd = 8，结果是 6。
     func trimmedDuration() -> Double {
-        return
+        return self.trimEnd - self.trimStart
     }
     
     /// 用来判断这条片段有没有被裁剪过
