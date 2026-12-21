@@ -5,6 +5,8 @@
 //  一次拍摄计划，比如"周末去Boston Common"。
 //  对应 docs/data-model.md 里的 Plan 表。
 //
+//  Created by neyonought on 12/19/26.
+//
 
 import Foundation   // 提供 UUID、Date 这些基础类型，类似 java.util
 import SwiftData    // 苹果的 ORM，类似 JPA
