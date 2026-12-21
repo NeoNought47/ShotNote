@@ -65,8 +65,13 @@ final class PlanRepositoryTests: XCTestCase {
         XCTAssertEqual(try context.fetchCount(FetchDescriptor<Shot>()), 0)   // 段落也被级联删除
     }
 
-    // TODO: 练习，你来写 testRenamePlanChangesName
-    // ① 新建一个叫 "Boston" 的计划
-    // ② 调用 renamePlan 改成 "NYC"
-    // ③ 重新 fetchAllPlans()，检查第一个的名字是 "NYC"
+    func testRenamePlanChangesName() throws {
+        let context: ModelContext = try self.makeContext()
+        let repository: PlanRepository = PlanRepository(context: context)
+        
+        let plan: Plan = try repository.createPlan(name: "Boston")
+        try repository.renamePlan(plan: plan, newName: "NYC")
+        let plans: [Plan] = try repository.fetchAllPlans()
+        XCTAssertEqual(plans[0].name, "NYC")
+    }
 }
