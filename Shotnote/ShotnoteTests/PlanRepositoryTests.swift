@@ -1,13 +1,13 @@
 //
 //  PlanRepositoryTests.swift
-//  ShotListTests
+//  ShotnoteTests
 //
 //  PlanRepository 的单元测试。
 //
 
 import XCTest
 import SwiftData
-@testable import ShotList
+@testable import Shotnote
 
 @MainActor
 final class PlanRepositoryTests: XCTestCase {

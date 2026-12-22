@@ -1,6 +1,6 @@
 //
 //  PlanRepository.swift
-//  ShotList
+//  Shotnote
 //
 //  计划（Plan）的增删改查。页面不直接碰数据库，统一调用这里的方法。
 //  大概相当于 Java 里的 PlanDao / PlanRepository。

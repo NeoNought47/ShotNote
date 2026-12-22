@@ -1,14 +1,14 @@
 //
-//  ShotListTests.swift
-//  ShotListTests
+//  ShotnoteTests.swift
+//  ShotnoteTests
 //
 //  Created by neyonought on 12/19/26.
 //
 
 import XCTest
-@testable import ShotList
+@testable import Shotnote
 
-final class ShotListTests: XCTestCase {
+final class ShotnoteTests: XCTestCase {
 
     override func setUpWithError() throws {
         // Put setup code here. This method is called before the invocation of each test method in the class.

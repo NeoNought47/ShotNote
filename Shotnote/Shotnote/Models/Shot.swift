@@ -1,6 +1,6 @@
 //
 //  Shot.swift
-//  ShotList
+//  Shotnote
 //
 //  拍摄清单里的一个段落，比如"第 1 段：Boston Common Frog Pond"。
 //  对应 docs/data-model.md 里的 Shot 表。
