@@ -1,6 +1,6 @@
 //
-//  ShotListApp.swift
-//  ShotList
+//  ShotnoteApp.swift
+//  Shotnote
 //
 //  Created by neyonought on 12/19/26.
 //
@@ -8,7 +8,7 @@
 import SwiftUI
 
 @main
-struct ShotListApp: App {
+struct ShotnoteApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()

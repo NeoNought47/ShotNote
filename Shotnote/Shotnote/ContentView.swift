@@ -1,6 +1,6 @@
 //
 //  ContentView.swift
-//  ShotList
+//  Shotnote
 //
 //  Created by neyonought on 12/19/26.
 //
