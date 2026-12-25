@@ -136,8 +136,28 @@ final class ModelTests: XCTestCase {
 
     // MARK: - Plan.exportableShotCount()
 
-    // TODO: 练习，你来写 testExportableShotCountSkipsShotsWithoutClips
-    // ① 建一个计划，加 3 个段落；只给其中 2 个段落各加一条片段（参考上面 clipForExport 的测试）
+    // ① 建一个计划，给计划加 3 个段落；只给其中 2 个段落各加一条片段
     // ② 调用 plan.exportableShotCount()
     // ③ 检查结果是 2
+    func testExportableShotCountSkipsShotsWithoutClips() throws {
+        let context: ModelContext = try self.makeContext()
+        let plan: Plan = Plan(name: "US")
+        
+        let shot1: Shot = Shot(sortIndex: 1, title: "MA")
+        plan.shots.append(shot1)
+        shot1.clips.append(Clip(fileName: "1.mov", duration: 2.5))
+        
+        let shot2: Shot = Shot(sortIndex: 2, title: "NY")
+        plan.shots.append(shot2)
+        shot2.clips.append(Clip(fileName: "2.mov", duration: 10.0))
+        
+        let shot3: Shot = Shot(sortIndex: 3, title: "NH")
+        plan.shots.append(shot3)
+    
+        let count: Int = plan.exportableShotCount()
+        context.insert(plan)
+        
+        XCTAssertEqual(count, 2)
+        
+    }
 }
