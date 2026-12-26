@@ -103,8 +103,19 @@ final class ClipRepositoryTests: XCTestCase {
         XCTAssertEqual(repository.fetchClips(shot: shot).count, 0)
     }
 
-    // TODO: 练习，你来写 testFetchClipsOrdersByRecordedAt
     // ① 新增两条片段 "a.mov" 和 "b.mov"，再把 b 的 recordedAt 改成一分钟前（参考 ModelTests 里的写法）
     // ② 调用 fetchClips
-    // ③ 检查：第一条是 "b.mov"，第二条是 "a.mov"（早拍的在前）
+    // ③ 检查：第一条是 "b.mov"，第二条是 "a.mov"（早拍的在前）】
+    func testFetchClipsOrdersByRecordedAt() throws {
+        let context: ModelContext = try self.makeContext()
+        let shot: Shot = self.makeShot(context: context)
+        let repository: ClipRepository = ClipRepository(context: context)
+        let clip1: Clip = try repository.addClip(shot: shot, fileName: "a.mov", duration: 8)
+        let clip2: Clip = try repository.addClip(shot: shot, fileName: "b.mov", duration: 6)
+        clip2.recordedAt = Date(timeIntervalSinceNow: -60)
+        
+        let clips: [Clip] = repository.fetchClips(shot: shot)
+        XCTAssertEqual(clips[0].fileName, "b.mov")
+        XCTAssertEqual(clips[1].fileName, "a.mov")
+    }
 }

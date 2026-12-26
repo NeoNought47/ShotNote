@@ -69,7 +69,8 @@ class ShotRepository {
         let deletedIndex: Int = shot.sortIndex
 
         // 先把后面的段落往前挪
-        if let plan = shot.plan {
+        if shot.plan != nil {
+            let plan: Plan = shot.plan!
             for other in plan.shots {
                 if other.sortIndex > deletedIndex {
                     other.sortIndex -= 1
