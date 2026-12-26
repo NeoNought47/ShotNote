@@ -20,12 +20,17 @@ class PlanRepository {
     /// context 来自数据库，存、取、删都要通过 context
     private let context: ModelContext
 
+    /// 管手机上的视频文件。删除时要先删视频文件，再删数据库记录
+    private let videoStorage: VideoStorage
+
     // MARK: - 构造函数
 
     /// context 从外面传进来，而不是自己 new 一个：
     /// App 里传真正的数据库，测试里传内存数据库。≈ Java 的依赖注入。
-    init(context: ModelContext) {
+    /// videoStorage 也从外面传进来：App 里传正式文件夹，测试里传临时文件夹
+    init(context: ModelContext, videoStorage: VideoStorage) {
         self.context = context
+        self.videoStorage = videoStorage
     }
 
     // MARK: - 1. 查 - 取出所有计划，最新建的排在最前面。
@@ -57,9 +62,16 @@ class PlanRepository {
 
     // MARK: - 4. 删 - 删除计划。它的段落和片段记录会被级联删除（Plan.shots 上的 deleteRule: .cascade）。
 
-    /// TODO: 级联只删数据库记录，不会删手机上的视频文件。
-    ///       等写完视频文件的存取（VideoStorage）后，在这里先删掉所有片段的视频文件，再删记录。
+    /// 级联只删数据库记录，不会删手机上的视频文件，所以先手动删掉所有片段的视频文件，再删记录。
     func deletePlan(plan: Plan) throws {
+        // 先删视频文件：计划 → 每个段落 → 每条片段
+        for shot in plan.shots {
+            for clip in shot.clips {
+                try self.videoStorage.deleteFile(fileName: clip.fileName)
+            }
+        }
+
+        // 再删记录（段落和片段记录会被级联删除）
         self.context.delete(plan)
         try self.context.save()
     }

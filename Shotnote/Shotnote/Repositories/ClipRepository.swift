@@ -22,10 +22,15 @@ class ClipRepository {
 
     private let context: ModelContext
 
+    /// 管手机上的视频文件。删除时要先删视频文件，再删数据库记录
+    private let videoStorage: VideoStorage
+
     // MARK: - 构造函数
 
-    init(context: ModelContext) {
+    /// videoStorage 也从外面传进来：App 里传正式文件夹，测试里传临时文件夹
+    init(context: ModelContext, videoStorage: VideoStorage) {
         self.context = context
+        self.videoStorage = videoStorage
     }
 
     // MARK: - 1. 查
@@ -86,8 +91,11 @@ class ClipRepository {
 
     /// 删除片段。如果删的正好是选中的那条，把段落的 selectedClipId 清空。
     ///
-    /// TODO: 等写完 VideoStorage 后，先删掉这条片段的视频文件，再删记录。
+    /// 先删这条片段的视频文件，再删记录。
     func deleteClip(clip: Clip) throws {
+        // 先删视频文件
+        try self.videoStorage.deleteFile(fileName: clip.fileName)
+
         // 找到这条片段属于哪个段落
         if clip.shot != nil {
             let shot: Shot = clip.shot!

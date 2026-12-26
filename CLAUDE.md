@@ -24,7 +24,7 @@ Leon 熟悉 Java，Chloe 学过前端课，两人都是第一次写 Swift 和 iO
 - SwiftUI + SwiftData + AVFoundation（相机、拼接导出）
 - 分层：页面（Views）→ ViewModel → Repository → 数据模型（Models）
 - **读和写都走 Repository**，页面不直接用 `@Query`，也不直接碰 `ModelContext`
-- Repository 通过构造函数接收 `ModelContext`（App 里传真实数据库，测试里传内存数据库）
+- Repository 通过构造函数接收 `ModelContext` 和 `VideoStorage`（App 里传真实数据库和 Application Support/Videos，测试里传内存数据库和临时文件夹）
 - 最低 iOS 26.0；测试和运行用 **iPhone 17 模拟器**，不要用 My Mac
 
 ## 目录
@@ -33,6 +33,7 @@ Leon 熟悉 Java，Chloe 学过前端课，两人都是第一次写 Swift 和 iO
 Shotnote/                    Xcode 项目
   Shotnote/Models/           Plan、Shot、Clip（SwiftData @Model）
   Shotnote/Repositories/     增删改查和业务规则
+  Shotnote/Storage/          VideoStorage：视频文件的命名、路径、删除
   ShotnoteTests/             单元测试（XCTest）
 docs/                        需求、数据模型、协作约定、进度
 ```
@@ -46,8 +47,8 @@ docs/                        需求、数据模型、协作约定、进度
 - 关系用对象引用（`plan.shots`、`shot.plan`），删除用 `deleteRule: .cascade`
 - `Shot.selectedClipId` 存 UUID，不用对象引用（避免和 `clips` 关系混淆）
 - `sortIndex` 从 1 开始连续：新增排最后，删除后后面的减 1，拖动后重新编号
-- 视频文件存在 App 沙盒，数据库只存文件名。裁剪不改原视频，只记 `trimStart` / `trimEnd`
-- 级联删除只删数据库记录，**视频文件要先手动删**，再删记录
+- 视频文件存在沙盒的 Application Support/Videos，数据库只存文件名。裁剪不改原视频，只记 `trimStart` / `trimEnd`
+- 级联删除只删数据库记录，**视频文件要先手动删**（用 VideoStorage），再删记录
 - 导出规则见 `Shot.clipForExport()`：选中的那条 → 否则最新拍的 → 都没有就跳过
 
 ## 代码风格
@@ -59,7 +60,8 @@ docs/                        需求、数据模型、协作约定、进度
 - 闭包写完整参数和类型：`{ (a: Shot, b: Shot) -> Bool in return a.sortIndex < b.sortIndex }`，少用 `$0` 和省略写法
 - 能用普通 for 循环和 if 讲清楚的，不用 `map` / `filter` / `reduce` 链式写法
 - 用 `class` + `init`，方法用 `func xxx() -> 类型` 的形式
-- 注释用中文，Swift 特有写法（optional、`if let`、`@Model`、`throws/try`）第一次出现时加一句解释
+- 判空**不用 `if let`**，写成像 Java 的样子：`if clip.shot != nil { let shot: Shot = clip.shot! ... }`。`!` 只在刚判断过 `!= nil` 的地方用
+- 注释用中文，Swift 特有写法（optional、`!`、`@Model`、`throws/try`）第一次出现时加一句解释
 
 ## 测试
 
@@ -83,4 +85,4 @@ cd Shotnote && xcodebuild test -project Shotnote.xcodeproj -scheme Shotnote -des
 
 ## 已知 TODO
 
-- `PlanRepository.deletePlan` 还没删视频文件，等写完 VideoStorage 后补上
+- 暂无
