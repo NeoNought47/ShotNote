@@ -17,10 +17,15 @@ class ShotRepository {
 
     private let context: ModelContext
 
+    /// 管手机上的视频文件。删除时要先删视频文件，再删数据库记录
+    private let videoStorage: VideoStorage
+
     // MARK: - 构造函数
 
-    init(context: ModelContext) {
+    /// videoStorage 也从外面传进来：App 里传正式文件夹，测试里传临时文件夹
+    init(context: ModelContext, videoStorage: VideoStorage) {
         self.context = context
+        self.videoStorage = videoStorage
     }
 
     // MARK: - 函数
@@ -64,12 +69,18 @@ class ShotRepository {
     /// 删除段落，【排在它后面的段落序号都减 1】
     /// 比如 1、2、3、4 删掉 2，原来的 3、4 变成 2、3。
     ///
-    /// TODO: 和 deletePlan 一样，等写完 VideoStorage 后，先删掉这个段落所有片段的视频文件。
+    /// 级联只删片段记录，所以先删掉这个段落所有片段的视频文件。
     func deleteShot(shot: Shot) throws {
         let deletedIndex: Int = shot.sortIndex
 
+        // 先删这个段落所有片段的视频文件
+        for clip in shot.clips {
+            try self.videoStorage.deleteFile(fileName: clip.fileName)
+        }
+
         // 先把后面的段落往前挪
-        if let plan = shot.plan {
+        if shot.plan != nil {
+            let plan: Plan = shot.plan!
             for other in plan.shots {
                 if other.sortIndex > deletedIndex {
                     other.sortIndex -= 1

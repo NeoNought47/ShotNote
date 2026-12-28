@@ -63,7 +63,8 @@ class Shot {
     /// 规则 3. 一条都没拍，返回 nil，导出时跳过这个段落
     func clipForExport() -> Clip? {
         // 规则 1：在 clips 里找 id 等于 selectedClipId 的那条
-        if let selectedId = self.selectedClipId {
+        if self.selectedClipId != nil {
+            let selectedId: UUID = self.selectedClipId!
             for clip in self.clips {
                 if clip.id == selectedId {
                     return clip
