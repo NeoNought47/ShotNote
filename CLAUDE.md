@@ -25,7 +25,7 @@ Leon 熟悉 Java，Chloe 学过前端课，两人都是第一次写 Swift 和 iO
 - 分层：页面（Views）→ ViewModel → Repository → 数据模型（Models）
 - **读和写都走 Repository**，页面不直接用 `@Query`，也不直接碰 `ModelContext`
 - Repository 通过构造函数接收 `ModelContext` 和 `VideoStorage`（App 里传真实数据库和 Application Support/Videos，测试里传内存数据库和临时文件夹）
-- 最低 iOS 26.0；测试和运行用 **iPhone 17 模拟器**，不要用 My Mac
+- 最低 iOS 26.0；测试和运行用 **iPhone 17 模拟器**，不要用 My Mac；相机等模拟器做不了的功能用自己的 iPhone 真机测（免费 Apple ID 签名，7 天后要重新运行一次）
 
 ## 目录
 
@@ -82,6 +82,7 @@ cd Shotnote && xcodebuild test -project Shotnote.xcodeproj -scheme Shotnote -des
 - Commit 信息：`英文说明 | 中文说明`，例如 `Add PlanRepository and tests | 写完PlanRepository和测试`
 - PR 标题和描述简短，不加 "Generated with Claude Code" 之类的标签
 - 提交前确认测试全部通过；不要提交 `xcuserdata/`、`DerivedData/`
+- **不要提交 `project.xcproj` 里的 `DEVELOPMENT_TEAM`**：每人用自己的免费 Apple ID 签名真机，Team 不同，提交会覆盖对方的设置。模拟器不需要 Team
 
 ## 已知 TODO
 
