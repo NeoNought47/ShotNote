@@ -42,6 +42,8 @@
         "CURRENT_PROJECT_VERSION": "1",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_KEY_NSCameraUsageDescription": "Shotnote 需要使用相机来拍摄你清单里的片段。",
+        "INFOPLIST_KEY_NSMicrophoneUsageDescription": "Shotnote 需要使用麦克风来录制片段的声音。",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
