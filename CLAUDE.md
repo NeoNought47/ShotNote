@@ -34,6 +34,7 @@ Shotnote/                    Xcode 项目
   Shotnote/Models/           Plan、Shot、Clip（SwiftData @Model）
   Shotnote/Repositories/     增删改查和业务规则
   Shotnote/Storage/          VideoStorage：视频文件的命名、路径、删除
+  Shotnote/Camera/           相机：权限、CameraService（session、录制、10 秒上限）、画面预览
   ShotnoteTests/             单元测试（XCTest）
 docs/                        需求、数据模型、协作约定、进度
 ```
