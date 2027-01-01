@@ -1,6 +1,6 @@
 //
 //  ClipRepository.swift
-//  Shotnote
+//  ShotNote
 //
 //  片段（Clip）的增删改查：拍完后存进来、删除、选中用来导出的那条、裁剪。
 //

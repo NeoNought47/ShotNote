@@ -26,7 +26,7 @@
 
 **已完成**
 - [x] 起草数据模型（计划、段落、片段的字段和关系），见 [data-model.md](data-model.md)（12-16）
-- [x] Xcode 项目建好（已改名为 Shotnote），iPhone 17 模拟器跑通（PR #8，12-20）
+- [x] Xcode 项目建好（后来改名为 ShotNote），iPhone 17 模拟器跑通（PR #8，12-20）
 - [x] 数据模型写成代码：Plan / Shot / Clip + 9 个单元测试（PR #9，12-20）
 - [x] PlanRepository（增删改查）+ 4 个单元测试（PR #10，12-21）
 
@@ -52,5 +52,5 @@
 - [ ] 设计稿补上删除计划的确认弹窗
 - [ ] 高保真设计
 - [ ] 学 SwiftUI 基础
-- [x] codename 暂定 Shotnote（正式名字上架前再定）
+- [x] App 名字定为 ShotNote（2027-01-01，之前 codename 是 Shotnote）
 - [ ] 界面上 Shot / Clip 的叫法（Q13）：界面可以统一叫法，但代码里 Shot（计划要拍的段落）和 Clip（实际拍下的片段）要分开

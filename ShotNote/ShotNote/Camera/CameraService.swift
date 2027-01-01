@@ -1,6 +1,6 @@
 //
 //  CameraService.swift
-//  Shotnote
+//  ShotNote
 //
 //  管相机：把摄像头、麦克风和"录成文件"连起来，负责开、关、录制。
 //
@@ -46,7 +46,7 @@ nonisolated class CameraService: NSObject, AVCaptureFileOutputRecordingDelegate 
     private let movieOutput: AVCaptureMovieFileOutput = AVCaptureMovieFileOutput()
 
     /// 专门给相机用的后台线程。startRunning() 要等一两百毫秒，放在主线程会让界面卡一下。
-    private let sessionQueue: DispatchQueue = DispatchQueue(label: "Shotnote.camera.session")
+    private let sessionQueue: DispatchQueue = DispatchQueue(label: "ShotNote.camera.session")
 
     /// 录完之后要通知谁。页面开始录之前把自己的处理方法放进来。
     /// 类型读法：一个函数，参数是 (视频文件路径, 是否成功)，没有返回值；可能为空（nil）。

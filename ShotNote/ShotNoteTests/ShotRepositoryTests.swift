@@ -1,13 +1,13 @@
 //
 //  ShotRepositoryTests.swift
-//  ShotnoteTests
+//  ShotNoteTests
 //
 //  ShotRepository 的单元测试，重点检查 sortIndex 始终是 1、2、3…… 连续的。
 //
 
 import XCTest
 import SwiftData
-@testable import Shotnote
+@testable import ShotNote
 
 @MainActor
 final class ShotRepositoryTests: XCTestCase {

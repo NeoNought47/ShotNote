@@ -1,6 +1,6 @@
 //
 //  ShotRepository.swift
-//  Shotnote
+//  ShotNote
 //
 //  段落（Shot）的增删改查。除了存取，还负责维护 sortIndex：
 //  序号始终是从 1 开始的连续数字 1、2、3……

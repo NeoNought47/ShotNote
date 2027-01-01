@@ -1,6 +1,6 @@
 //
 //  CameraPermission.swift
-//  Shotnote
+//  ShotNote
 //
 //  弹窗：请求相机和麦克风权限。
 //  第一次调用时系统会弹窗问用户；用户选过之后再调用，不会再弹窗，直接返回之前的选择。

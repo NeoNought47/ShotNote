@@ -1,6 +1,6 @@
 //
 //  ContentView.swift
-//  Shotnote
+//  ShotNote
 //
 //  Created by neyonought on 12/19/26.
 //
@@ -83,7 +83,7 @@ struct ContentView: View {
     private func openCamera() async {
         let allowed: Bool = await CameraPermission.requestAll()
         if allowed == false {
-            self.message = "有权限被拒绝了，要去 设置 → Shotnote 里打开"
+            self.message = "有权限被拒绝了，要去 设置 → ShotNote 里打开"
             return
         }
 

@@ -1,6 +1,6 @@
-# Shotnote
+# ShotNote
 
-> Shotnote 是暂用的 codename，正式名字未定。
+> App 名字定为 ShotNote。
 
 一款 iOS App：出门前先列好拍摄清单，到每个地点按清单拍 10 秒以内的短片段，回家后一键按顺序拼成 vlog，再导出到相册。
 
