@@ -4,7 +4,7 @@
 
 ## 项目是什么
 
-一款仅 iOS 的 vlog 拍摄规划 App（codename 暂定 Shotnote，正式名字未定）：
+ShotNote：一款仅 iOS 的 vlog 拍摄规划 App。
 出门前先列好拍摄清单，到每个地点按清单拍 10 秒以内的短片段，回家后一键按顺序拼成 vlog，再导出到相册。
 
 - MVP 没有后端，数据全部存在手机本地。多人共同编辑清单留到 v2
@@ -30,12 +30,12 @@ Leon 熟悉 Java，Chloe 学过前端课，两人都是第一次写 Swift 和 iO
 ## 目录
 
 ```
-Shotnote/                    Xcode 项目
-  Shotnote/Models/           Plan、Shot、Clip（SwiftData @Model）
-  Shotnote/Repositories/     增删改查和业务规则
-  Shotnote/Storage/          VideoStorage：视频文件的命名、路径、删除
-  Shotnote/Camera/           相机：权限、CameraService（session、录制、10 秒上限）、画面预览
-  ShotnoteTests/             单元测试（XCTest）
+ShotNote/                    Xcode 项目
+  ShotNote/Models/           Plan、Shot、Clip（SwiftData @Model）
+  ShotNote/Repositories/     增删改查和业务规则
+  ShotNote/Storage/          VideoStorage：视频文件的命名、路径、删除
+  ShotNote/Camera/           相机：权限、CameraService（session、录制、10 秒上限）、画面预览
+  ShotNoteTests/             单元测试（XCTest）
 docs/                        需求、数据模型、协作约定、进度
 ```
 
@@ -66,13 +66,13 @@ docs/                        需求、数据模型、协作约定、进度
 
 ## 测试
 
-- 每个 Repository 和模型方法都要有单元测试，放在 `ShotnoteTests/`，一个类对应一个测试文件
+- 每个 Repository 和模型方法都要有单元测试，放在 `ShotNoteTests/`，一个类对应一个测试文件
 - 结构：准备 → 操作 → 检查
 - 涉及数据库的测试用内存数据库（`ModelConfiguration(isStoredInMemoryOnly: true)`），每个测试新建一个
 - Xcode 里 ⌘U 跑全部测试。命令行：
 
 ```bash
-cd Shotnote && xcodebuild test -project Shotnote.xcodeproj -scheme Shotnote -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:ShotnoteTests
+cd ShotNote && xcodebuild test -project ShotNote.xcodeproj -scheme ShotNote -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:ShotNoteTests
 ```
 
 ## Git 流程

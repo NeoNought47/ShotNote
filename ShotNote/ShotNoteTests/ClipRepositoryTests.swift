@@ -1,13 +1,13 @@
 //
 //  ClipRepositoryTests.swift
-//  ShotnoteTests
+//  ShotNoteTests
 //
 //  ClipRepository 的单元测试。
 //
 
 import XCTest
 import SwiftData
-@testable import Shotnote
+@testable import ShotNote
 
 @MainActor
 final class ClipRepositoryTests: XCTestCase {

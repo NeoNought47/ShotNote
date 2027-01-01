@@ -1,6 +1,6 @@
 //
 //  Plan.swift
-//  Shotnote
+//  ShotNote
 //
 //  一次拍摄计划，比如"周末去Boston Common"。
 //  对应 docs/data-model.md 里的 Plan 表。

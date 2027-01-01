@@ -1,6 +1,6 @@
 //
 //  CameraPreviewView.swift
-//  Shotnote
+//  ShotNote
 //
 //  把相机画面显示在 SwiftUI 页面上。
 //

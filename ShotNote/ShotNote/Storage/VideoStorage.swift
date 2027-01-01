@@ -1,6 +1,6 @@
 //
 //  VideoStorage.swift
-//  Shotnote
+//  ShotNote
 //
 //  管理手机上的视频文件（.mov）：起文件名、找到文件在哪、删除文件。
 //  数据库里的 Clip 只存文件名，真正的视频文件由这里负责。

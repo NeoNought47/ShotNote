@@ -1,6 +1,6 @@
 //
 //  ModelTests.swift
-//  ShotnoteTests
+//  ShotNoteTests
 //
 //  数据模型（Plan、Shot、Clip）的单元测试。
 //
@@ -9,7 +9,7 @@
 
 import XCTest
 import SwiftData
-@testable import Shotnote   // 让测试能访问 App 里的类，≈ 测试和源码在同一个 package
+@testable import ShotNote   // 让测试能访问 App 里的类，≈ 测试和源码在同一个 package
 
 @MainActor   // 我们的数据模型都在主线程上用，测试也放在主线程
 final class ModelTests: XCTestCase {

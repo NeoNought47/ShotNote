@@ -1,6 +1,6 @@
 //
 //  VideoStorageTests.swift
-//  ShotnoteTests
+//  ShotNoteTests
 //
 //  VideoStorage 的单元测试。用一个临时文件夹，测试完删掉，不碰 App 真正的视频。
 //
@@ -8,7 +8,7 @@
 //
 
 import XCTest
-@testable import Shotnote
+@testable import ShotNote
 
 final class VideoStorageTests: XCTestCase {
 
