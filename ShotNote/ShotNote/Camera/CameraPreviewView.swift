@@ -20,19 +20,19 @@ import SwiftUI
 @preconcurrency import AVFoundation
 
 /// 老的UIKit 的 view：它的画面层（layer）直接换成相机画面层，真正显示相机画面
-class PreviewUIView: UIView {
+class PreviewUIView: UIView { // 造一个能显示相机画面的 view。
     /// 告诉 UIKit：这个 view 的画面层用 AVCaptureVideoPreviewLayer，而不是普通的层。
     /// 自己写一个 view，继承 UIView。等于 Java 的 class PreviewUIView extends UIView。
     /// override class var：重写父类的一个静态属性。
-    override class var layerClass: AnyClass {
-        return AVCaptureVideoPreviewLayer.self
+    override class var layerClass: AnyClass { // layerClass：决定这个 view 用什么 layer
+        return AVCaptureVideoPreviewLayer.self // 让这个 view 一创建出来，身上的 layer 就是相机画面层，而不是普通的 layer。
     }
 
     /// 把画面层取出来，转成相机画面层的类型。
     /// as!：强制类型转换，≈ (AVCaptureVideoPreviewLayer) this.getLayer()。
     /// 上面已经保证了 layer 一定是这个类型
     func previewLayer() -> AVCaptureVideoPreviewLayer {
-        return self.layer as! AVCaptureVideoPreviewLayer
+        return self.layer as! AVCaptureVideoPreviewLayer // 强制转换， return AVCaptureVideoPreviewLayer.self确保
     }
 }
 
@@ -44,7 +44,7 @@ class PreviewUIView: UIView {
 /// 要实现 makeUIView 和 updateUIView 两个方法。≈ Java 里实现一个 interface
 struct CameraPreviewView: UIViewRepresentable {
 
-    /// 要显示哪个相机的画面
+    /// 要显示哪个相机的画面session
     let session: AVCaptureSession
 
     /// 第一次显示时调用一次：创建 UIKit view，把 session 接上去

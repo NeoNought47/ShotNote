@@ -83,6 +83,7 @@ cd ShotNote && xcodebuild test -project ShotNote.xcodeproj -scheme ShotNote -des
 - Commit 信息：`英文说明 | 中文说明`，例如 `Add PlanRepository and tests | 写完PlanRepository和测试`
 - PR 标题和描述简短，不加 "Generated with Claude Code" 之类的标签
 - 提交前确认测试全部通过；不要提交 `xcuserdata/`、`DerivedData/`
+- **Bundle ID 保持 `com.neonought.Shotnote`（小写 n），不要改成 ShotNote**：苹果的 bundle ID 不区分大小写，旧 ID 已经注册过，改了大小写真机签名会报 "Failed Registering Bundle Identifier"。桌面上显示的名字来自 target 名，已经是 ShotNote
 - **不要提交 `project.xcproj` 里的 `DEVELOPMENT_TEAM`**：每人用自己的免费 Apple ID 签名真机，Team 不同，提交会覆盖对方的设置。模拟器不需要 Team
 
 ## 已知 TODO
