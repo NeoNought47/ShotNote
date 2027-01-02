@@ -38,6 +38,26 @@ struct ContentView: View {
                 .ignoresSafeArea()   // 铺满整个屏幕，包括刘海和底部横条的区域
 
             VStack {
+                // 右上角：切换前后摄像头。正在录的时候不显示
+                HStack {
+                    Spacer()   // 把按钮推到最右边
+                    if self.isRecording == false {
+                        Button {
+                            self.switchCameraTapped()
+                        } label: {
+                            // systemName：苹果自带的图标（SF Symbols），不用自己准备图片
+                            Image(systemName: "arrow.triangle.2.circlepath.camera")
+                                .font(.system(size: 22))
+                                .foregroundStyle(.white)
+                                .frame(width: 48, height: 48)
+                                .background(.black.opacity(0.5))
+                                .clipShape(Circle())
+                        }
+                    }
+                }
+                .frame(height: 48)   // 按钮藏起来时也占着这块地方，下面的东西不会跳
+                .padding(.horizontal, 20)
+
                 // 录制时在顶部显示大号倒计时
                 if self.isRecording {
                     Text("\(self.secondsLeft)")
@@ -98,6 +118,17 @@ struct ContentView: View {
         } catch {
             // catch 里自动有一个叫 error 的变量，就是抛出来的那个错误
             self.message = "相机打开失败：\(error)"
+        }
+    }
+
+    // MARK: - 切换摄像头
+
+    /// 点右上角的切换按钮
+    private func switchCameraTapped() {
+        do {
+            try self.cameraService.switchCamera()
+        } catch {
+            self.message = "切换摄像头失败：\(error)"
         }
     }
 
