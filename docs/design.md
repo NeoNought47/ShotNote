@@ -25,6 +25,12 @@
 - [ ] 临时拍摄是否默认插在上一个已拍 shot 之后
 - [ ] v1 是否包含：共同编辑、登录、时间 / 地点提醒、Archive 页
 
+### 拍摄页已确定（2027-01-02，Chloe）
+- 重拍（Retake）：旧的那条直接删掉，换成新的
+- 点 Keep shot 以后：回到清单页面
+- 前置摄像头：存下来的视频左右翻转，和预览一样
+- 录像中不能切换前后摄像头，切换按钮隐藏
+
 ## Figma 入口 Dec 15 2026
 - 设计稿：[lofi#1](https://www.figma.com/design/jJen5I0l5v15mL4fXYIFf8/-1?node-id=9-3552&t=a744akwrggNe5lL2-4)
 - User journey / User flow：[FigJam](https://www.figma.com/board/tjjV0W91FryYiHevT027F0/brainstorming?node-id=27-130&t=f92lbL6zXmatiXr6-4)

@@ -190,7 +190,7 @@ nonisolated class CameraService: NSObject, AVCaptureFileOutputRecordingDelegate 
                 return false
             }
             session.addInput(newInput)
-            CameraService.turnOffMirroring(output: output)
+            CameraService.setMirroring(output: output, position: newPosition)
             return true
         }
 
@@ -203,18 +203,19 @@ nonisolated class CameraService: NSObject, AVCaptureFileOutputRecordingDelegate 
         self.cameraPosition = newPosition
     }
 
-    /// 存下来的视频不左右翻转。
-    /// 前置摄像头的预览像照镜子（翻转的），但录下来的视频要和别人看你的样子一样，字是正的。
+    /// 设置存下来的视频要不要左右翻转（Chloe 定的）：
+    ///   前置：翻转，和预览一样像照镜子，用户看到什么就存什么
+    ///   后置：不翻转
     /// 换了摄像头以后，输出的连接线会重建，所以每次切换后都要再设一次
-    private static func turnOffMirroring(output: AVCaptureMovieFileOutput) {
+    private static func setMirroring(output: AVCaptureMovieFileOutput, position: AVCaptureDevice.Position) {
         // connection(with: .video)：输出上负责画面的那根连接线，可能没有
         let connection: AVCaptureConnection? = output.connection(with: .video)
         if connection == nil {
             return
         }
         if connection!.isVideoMirroringSupported {
-            connection!.automaticallyAdjustsVideoMirroring = false   // 不让系统自动决定
-            connection!.isVideoMirrored = false
+            connection!.automaticallyAdjustsVideoMirroring = false   // 不让系统自动决定，我们自己定
+            connection!.isVideoMirrored = (position == .front)      // 前置为 true，后置为 false
         }
     }
 
