@@ -54,6 +54,20 @@ class ClipRepository {
         return clip
     }
 
+    /// 拍摄页点 Keep shot 时调用：这个段落只留刚拍的这一条。
+    /// Chloe 定的规则：重拍就删掉旧的。所以先把段落已有的片段全部删掉（视频文件 + 记录），再存新的。
+    /// 刚拍完就点 Retake 的那条还没存进来，不走这里，页面直接用 VideoStorage 删文件就行。
+    func keepClip(shot: Shot, fileName: String, duration: Double) throws -> Clip {
+        // 先复制一份旧片段的列表再删。
+        // 一边删一边遍历 shot.clips 本身，数组会在循环中途变短，容易漏删
+        let oldClips: [Clip] = self.fetchClips(shot: shot)
+        for oldClip in oldClips {
+            try self.deleteClip(clip: oldClip)   // deleteClip 会先删文件、再删记录、顺便清空选中
+        }
+
+        return try self.addClip(shot: shot, fileName: fileName, duration: duration)
+    }
+
     // MARK: - 3. 选中（为导出）
 
     /// 把这条片段设为它所在段落 导出时用的那条
