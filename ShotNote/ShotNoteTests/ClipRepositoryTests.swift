@@ -56,6 +56,42 @@ final class ClipRepositoryTests: XCTestCase {
         XCTAssertEqual(clip.trimEnd, 8)          // 刚拍完默认不裁剪
     }
 
+    // MARK: - Keep（重拍替换）
+
+    func testKeepClipOnEmptyShotAddsClip() throws {
+        let context: ModelContext = try self.makeContext()
+        let shot: Shot = self.makeShot(context: context)
+        let videoStorage: VideoStorage = try self.makeVideoStorage()
+        let repository: ClipRepository = ClipRepository(context: context, videoStorage: videoStorage)
+
+        let clip: Clip = try repository.keepClip(shot: shot, fileName: "a.mov", duration: 8)
+
+        XCTAssertEqual(repository.fetchClips(shot: shot).count, 1)
+        XCTAssertEqual(clip.shot?.id, shot.id)
+    }
+
+    func testKeepClipReplacesOldClip() throws {
+        // 准备：段落里已经有一条 a.mov，而且被选中了
+        let context: ModelContext = try self.makeContext()
+        let shot: Shot = self.makeShot(context: context)
+        let videoStorage: VideoStorage = try self.makeVideoStorage()
+        let repository: ClipRepository = ClipRepository(context: context, videoStorage: videoStorage)
+        let oldClip: Clip = try repository.addClip(shot: shot, fileName: "a.mov", duration: 8)
+        try self.writeFakeVideo(videoStorage: videoStorage, fileName: "a.mov")
+        try repository.selectClip(clip: oldClip)
+
+        // 操作：重拍了 b.mov，点 Keep
+        _ = try repository.keepClip(shot: shot, fileName: "b.mov", duration: 6)
+
+        // 检查：只剩 b.mov，旧文件删了，选中也清空了
+        let clips: [Clip] = repository.fetchClips(shot: shot)
+        XCTAssertEqual(clips.count, 1)
+        XCTAssertEqual(clips[0].fileName, "b.mov")
+        XCTAssertFalse(videoStorage.fileExists(fileName: "a.mov"))
+        XCTAssertNil(shot.selectedClipId)
+        XCTAssertEqual(shot.clipForExport()?.fileName, "b.mov")
+    }
+
     // MARK: - 选中
 
     func testSelectClipSetsSelectedClipId() throws {
